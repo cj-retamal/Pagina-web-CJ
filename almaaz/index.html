@@ -97,7 +97,7 @@
   .autora .texto{flex:1 1 420px;}
 
   /* Reseñas */
-  .resenas{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;}
+  .resenas{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;}
   .resena{margin:0;background:var(--blanco);border-radius:var(--radius-panel);box-shadow:var(--glow-rosa);padding:28px;display:flex;flex-direction:column;gap:16px;}
   .resena blockquote{margin:0;font-family:var(--font-mano);font-size:21px;line-height:1.45;letter-spacing:.02em;color:var(--primario);}
   .resena blockquote::before{content:"“";display:block;font-family:var(--font-sans);font-size:48px;line-height:.6;color:var(--acento);}
@@ -228,9 +228,24 @@
         <figcaption><strong>Clio, Galadnor</strong><a href="https://www.galadnor.cl/review-de-libro-almaaz-del-pasado-al-legado/" target="_blank" rel="noopener" data-i18n="leer">Leer la reseña →</a></figcaption>
       </figure>
       <figure class="resena">
-        <blockquote lang="es" data-i18n="resena3.cita">Me gusta cómo se parece al Ensayo sobre la Ceguera.</blockquote>
+        <blockquote lang="es" data-i18n="resena3.cita">De verdad que Carime tiene una mente asombrosa e imaginativa.</blockquote>
         <p class="nota-trad" data-i18n="nota.trad" hidden></p>
-        <figcaption><strong data-i18n="resena3.autor">Reseña de un lector en Goodreads</strong><a href="https://www.goodreads.com/book/show/34605145" target="_blank" rel="noopener" data-i18n="leer.goodreads">Ver en Goodreads →</a></figcaption>
+        <figcaption><strong>Cami L. González, Goodreads</strong><a href="https://www.goodreads.com/book/show/34605145/reviews" target="_blank" rel="noopener" data-i18n="leer.goodreads">Leer en Goodreads →</a></figcaption>
+      </figure>
+      <figure class="resena">
+        <blockquote lang="es" data-i18n="resena4.cita">Me gusta cómo se parece al Ensayo sobre la Ceguera.</blockquote>
+        <p class="nota-trad" data-i18n="nota.trad" hidden></p>
+        <figcaption><strong>Nahibya, Goodreads</strong><a href="https://www.goodreads.com/book/show/34605145/reviews" target="_blank" rel="noopener" data-i18n="leer.goodreads">Leer en Goodreads →</a></figcaption>
+      </figure>
+      <figure class="resena">
+        <blockquote lang="es" data-i18n="resena5.cita">Almaaz es un libro que está bien logrado y que sin duda vale la pena leer.</blockquote>
+        <p class="nota-trad" data-i18n="nota.trad" hidden></p>
+        <figcaption><strong>Katosbook’s, Goodreads</strong><a href="https://www.goodreads.com/book/show/34605145/reviews" target="_blank" rel="noopener" data-i18n="leer.goodreads">Leer en Goodreads →</a></figcaption>
+      </figure>
+      <figure class="resena">
+        <blockquote lang="es" data-i18n="resena6.cita">Cada capítulo es un ¡sigue leyendo!</blockquote>
+        <p class="nota-trad" data-i18n="nota.trad" hidden></p>
+        <figcaption><strong>Fran Javiera, Goodreads</strong><a href="https://www.goodreads.com/book/show/34605145/reviews" target="_blank" rel="noopener" data-i18n="leer.goodreads">Leer en Goodreads →</a></figcaption>
       </figure>
     </div>
   </div>
@@ -241,7 +256,7 @@
   <ul class="entrevistas">
     <li class="entrevista">
       <div>
-        <p class="medio caps" data-i18n="ent1.medio">Podcast · Libros al Aire</p>
+        <p class="medio caps" data-i18n="ent1.medio">Radio UdeC · Libros al Aire</p>
         <p class="titulo-ent" data-i18n="ent1.titulo">Conversación con Carime Jackson</p>
       </div>
       <a class="btn btn-borde" href="https://www.librosalaire.cl/2022/02/10/t2017e09-carime-jackson/" target="_blank" rel="noopener" data-i18n="escuchar">Escuchar</a>
@@ -301,13 +316,15 @@ const I18N = {
     "resenas.titulo": "What reviewers say",
     "resena1.cita": "One of the most different books I've read lately.",
     "resena2.cita": "The Chile of 2050 […] is amazing. Not because it's fanciful, but because it's believable.",
-    "resena3.cita": "I like how it resembles Blindness.",
-    "resena3.autor": "A reader's review on Goodreads",
+    "resena3.cita": "Carime truly has an amazing, imaginative mind.",
+    "resena4.cita": "I like how it resembles Blindness.",
+    "resena5.cita": "Almaaz is a well-crafted book that is definitely worth reading.",
+    "resena6.cita": "Every chapter is a “keep reading!”",
     "nota.trad": "Translated from the Spanish review",
     "leer": "Read the review (in Spanish) →",
-    "leer.goodreads": "See it on Goodreads →",
+    "leer.goodreads": "Read it on Goodreads (in Spanish) →",
     "entrevistas.titulo": "Interviews",
-    "ent1.medio": "Podcast · Libros al Aire (in Spanish)",
+    "ent1.medio": "Radio UdeC · Libros al Aire (in Spanish)",
     "ent1.titulo": "A conversation with Carime Jackson",
     "escuchar": "Listen",
     "footer.lugar": "Illustration and writing · Concepción, Chile",
