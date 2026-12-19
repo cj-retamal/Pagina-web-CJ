@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title data-i18n="meta.title">Almaaz. Del pasado al legado — Carime Jackson</title>
+<meta name="description" data-i18n-attr="content:meta.desc" content="Almaaz, novela de ciencia ficción con misterio y romance de Carime Jackson: sinopsis, booktrailer, reseñas y entrevistas.">
+<meta property="og:title" content="Almaaz — Carime Jackson">
+<meta property="og:description" content="Novela de ciencia ficción con misterio y romance. Sinopsis, booktrailer, reseñas y entrevistas.">
+<meta property="og:image" content="https://carimejackson.com/assets/almaaz/portada-en-720.webp">
+<meta property="og:type" content="book">
+<link rel="icon" type="image/svg+xml" href="../assets/logos/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@1,500&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+  /* Simulación con el Design System "Almaaz" (tema Dawn + Void) */
+  :root{
+    --surface:#ffffff; --surface-mist:#f3eff8; --ink:#22192c; --ink-muted:#5d5170;
+    --legacy:#7e217d; --legacy-fill:#7e217d; --orchid:#90458e; --indigo:#485295;
+    --lavender:#a8a8ce; --ice:#c6dde9; --onyx:#0b0a0f; --on-fill:#ffffff; --line:#ddd5e8;
+    --scrim:rgba(11,10,15,0.55);
+    --space-2:8px; --space-3:12px; --space-4:16px; --space-6:24px; --space-8:32px; --space-12:48px; --space-16:64px;
+    --radius-none:0; --radius-sm:4px; --radius-md:12px; --radius-orb:9999px;
+    --font-display:Raleway,"Helvetica Neue",Arial,sans-serif;
+    --font-serif:"Cormorant Garamond",Georgia,serif;
+    --font-mono:"Space Mono","Courier New",monospace;
+  }
+  [data-theme="void"]{
+    --surface:#140f1c; --surface-mist:#211a2e; --ink:#f3eff8; --ink-muted:#b9aecb;
+    --legacy:#e0a3de; --orchid:#c992c7; --indigo:#a3acec; --line:#3a3050; --scrim:rgba(11,10,15,0.65);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;scroll-padding-top:84px;}
+  body{margin:0;font-family:var(--font-display);font-size:17px;line-height:26px;color:var(--ink);background:var(--surface);}
+  a{color:var(--legacy);}
+  :focus-visible{outline:2px solid var(--indigo);outline-offset:3px;}
+  img{display:block;max-width:100%;}
+  .wrap{max-width:1080px;margin:0 auto;padding:var(--space-16) var(--space-6);}
+  .label,.caps{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;}
+  h1,h2{margin:0;}
+  h2{font-weight:300;font-size:clamp(30px,4vw,44px);line-height:1;letter-spacing:.04em;text-transform:uppercase;margin-bottom:var(--space-8);color:var(--ink);}
+  [data-theme="void"]{background:var(--surface);color:var(--ink);}
+
+  /* Botones (CallToAction) */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-height:46px;padding:10px 22px;border-radius:var(--radius-orb);font:600 14px/20px var(--font-display);letter-spacing:.04em;text-decoration:none;border:1px solid var(--legacy-fill);transition:background .15s,color .15s;}
+  .btn-primario{background:var(--legacy-fill);color:var(--on-fill);}
+  .btn-primario:hover{background:var(--orchid);border-color:var(--orchid);color:var(--on-fill);}
+  .btn-borde{background:transparent;color:var(--legacy);border-color:var(--legacy);}
+  .btn-borde:hover{background:var(--legacy-fill);color:var(--on-fill);border-color:var(--legacy-fill);}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
+  .header-in{max-width:1200px;margin:0 auto;padding:10px var(--space-6);display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);}
+  .marca img{height:52px;width:auto;}
+  nav{display:flex;flex-wrap:wrap;align-items:center;gap:2px;}
+  .nav-link{padding:12px 10px;color:var(--ink);text-decoration:none;font-size:11px;}
+  .nav-link:hover{color:var(--legacy);}
+  .idioma{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:40px;margin-left:4px;padding:0 14px;border-radius:var(--radius-orb);border:1px solid var(--line);font:600 12px/16px var(--font-display);letter-spacing:.2em;color:var(--ink);}
+  .idioma:hover{border-color:var(--legacy);color:var(--legacy);}
+  .idioma select{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;font-size:16px;cursor:pointer;}
+
+  /* Hero: el cielo y el horizonte de la portada, con el orbe */
+  .hero{position:relative;text-align:center;background:#fff url(../assets/almaaz/ds-horizon-1920.webp) center top/100% auto no-repeat;padding:var(--space-12) var(--space-6) var(--space-16);overflow:hidden;}
+  .hero-in{position:relative;max-width:820px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:var(--space-4);}
+  .hero .orb{width:min(440px,78vw);height:auto;margin:8px 0 -40px;filter:drop-shadow(0 18px 30px rgba(72,82,149,.25));}
+  .kicker{margin:0;color:var(--on-fill);text-shadow:0 1px 8px rgba(11,10,15,.35);}
+  h1{font-weight:300;font-size:clamp(64px,11vw,120px);line-height:.95;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);}
+  .subtitulo{margin:0;font-size:clamp(14px,1.8vw,18px);line-height:24px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:var(--legacy);}
+  .gancho{margin:var(--space-4) 0 0;font-family:var(--font-serif);font-style:italic;font-weight:500;font-size:clamp(22px,2.6vw,30px);line-height:1.3;color:var(--ink);max-width:640px;}
+  .gancho .acento{color:var(--indigo);}
+  .datos{margin:0;font-size:14px;line-height:20px;font-weight:500;color:var(--ink-muted);}
+  .acciones{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-3);margin-top:var(--space-2);}
+
+  /* Sinopsis */
+  .sinopsis{display:flex;flex-wrap:wrap;gap:var(--space-12);align-items:flex-start;}
+  .sinopsis .portada{flex:0 1 300px;margin:0 auto;}
+  .sinopsis .portada img{width:100%;height:auto;border-radius:var(--radius-none);box-shadow:0 18px 40px rgba(34,25,44,.22);}
+  .sinopsis .texto{flex:1 1 440px;min-width:0;}
+  .texto p{margin:0 0 var(--space-4);}
+  .texto .cierre{font-family:var(--font-serif);font-style:italic;font-weight:500;font-size:24px;line-height:32px;color:var(--legacy);}
+  .seccion-suave{background:var(--surface-mist);}
+
+  /* Booktrailer (tema Void) con la transmisión binaria ANDROMEDA */
+  .trailer{background:var(--surface);}
+  .bin{font:400 12px/20px var(--font-mono);letter-spacing:.15em;color:var(--ice);opacity:.7;word-spacing:4px;margin:0 0 var(--space-3);overflow-wrap:anywhere;}
+  .video{position:relative;aspect-ratio:16/9;width:100%;border-radius:var(--radius-none);overflow:hidden;background:var(--onyx);border:1px solid var(--line);}
+  .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+
+  /* Autora */
+  .autora{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-12);}
+  .autora-foto{flex:0 0 200px;margin:0 auto;aspect-ratio:1/1;border-radius:var(--radius-orb);background:var(--surface-mist);overflow:hidden;border:1px solid var(--line);}
+  .autora-foto img{width:100%;height:100%;object-fit:cover;object-position:62% 0;}
+  .autora .texto{flex:1 1 420px;}
+
+  /* Reseñas: arte de Caro (Stellarium) bajo un scrim, tema Void */
+  .resenas-sec{position:relative;background:var(--onyx) url(../assets/almaaz/ds-stellarium-900.webp) center 35%/cover no-repeat;}
+  .resenas-sec::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,15,.78),rgba(11,10,15,.6) 50%,rgba(11,10,15,.85));}
+  .resenas-sec .wrap{position:relative;}
+  .resenas{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--space-4);}
+  .resena{margin:0;background:rgba(33,26,46,.86);border:1px solid var(--line);border-radius:var(--radius-md);padding:var(--space-6);display:flex;flex-direction:column;gap:var(--space-4);}
+  .resena blockquote{margin:0;font-size:19px;line-height:1.35;font-weight:500;color:var(--ink);}
+  .resena .nota-trad{margin:-8px 0 0;font-size:12px;color:var(--ink-muted);}
+  .resena figcaption{margin-top:auto;font-size:14px;line-height:20px;color:var(--ink-muted);}
+  .resena figcaption strong{display:block;color:var(--indigo);font-weight:600;}
+  .resena figcaption a{font-weight:600;font-size:13px;color:var(--legacy);}
+
+  /* Entrevistas */
+  .entrevistas{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--space-3);max-width:780px;}
+  .entrevista{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-4);background:var(--surface-mist);border-radius:var(--radius-md);padding:var(--space-6);}
+  .entrevista p{margin:0;}
+  .entrevista .medio{color:var(--legacy);}
+  .entrevista .titulo-ent{font-size:19px;line-height:26px;font-weight:600;color:var(--ink);margin-top:4px;}
+  .grafeno{position:relative;}
+  .grafeno::after{content:"";position:absolute;right:-60px;top:40px;width:320px;height:233px;background:url(../assets/almaaz/ds-graphene.png) no-repeat;opacity:.07;pointer-events:none;}
+
+  /* Footer (Void) */
+  footer{background:var(--onyx);color:#f3eff8;}
+  footer a{color:#f3eff8;}
+  footer a:hover{color:#e0a3de;}
+  .footer-in{max-width:1200px;margin:0 auto;padding:var(--space-12) var(--space-6);display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--space-8);}
+  .footer-col{display:flex;flex-direction:column;gap:10px;}
+  .footer-col .titulo{font-weight:600;}
+  .footer-logo{height:64px;width:auto;}
+  .red{font-size:12px;}
+
+  @media (max-width:900px){ .nav-secciones{display:none;} }
+  @media (max-width:720px){
+    .wrap{padding:var(--space-12) var(--space-4);}
+    .marca img{height:40px;}
+    .hero{background-image:url(../assets/almaaz/ds-horizon-960.webp);background-size:auto 300px;} .hero .orb{margin:0 0 -24px;}
+    .grafeno::after{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-in">
+    <a href="../" class="marca"><img src="../assets/logos/logo-secundario.svg" alt="Carime Jackson, ir al inicio" data-i18n-attr="alt:logo.alt" width="108" height="52"></a>
+    <nav aria-label="Secciones de la página" data-i18n-attr="aria-label:nav.aria">
+      <span class="nav-secciones">
+        <a href="#sinopsis" class="nav-link caps" data-i18n="nav.sinopsis">Sinopsis</a>
+        <a href="#booktrailer" class="nav-link caps">Booktrailer</a>
+        <a href="#autora" class="nav-link caps" data-i18n="nav.autora">La autora</a>
+        <a href="#resenas" class="nav-link caps" data-i18n="nav.resenas">Reseñas</a>
+        <a href="#entrevistas" class="nav-link caps" data-i18n="nav.entrevistas">Entrevistas</a>
+      </span>
+      <a href="../" class="nav-link caps" data-i18n="nav.inicio">Inicio</a>
+      <div class="idioma">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3c-2.5 2.6-3.8 5.6-3.8 9s1.3 6.4 3.8 9"/></svg>
+        <span id="idioma-codigo" aria-hidden="true">ES</span>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        <select id="idioma" aria-label="Idioma" data-i18n-attr="aria-label:idioma.aria">
+          <option value="es" lang="es">Español</option>
+          <option value="en" lang="en">English</option>
+        </select>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" aria-labelledby="titulo-libro">
+  <div class="hero-in">
+    <p class="kicker caps" data-i18n="hero.kicker">Novela · Ciencia ficción con misterio y romance</p>
+    <img class="orb" src="../assets/almaaz/ds-orb-700.webp" width="700" height="849" alt="" aria-hidden="true">
+    <h1 id="titulo-libro">Almaaz</h1>
+    <p class="subtitulo" data-i18n="hero.subtitulo">Del pasado al legado</p>
+    <p class="gancho" data-i18n="hero.gancho">El mundo que conocía dejará de existir. <span class="acento">Ahora dependerá de ella reconstruirlo.</span></p>
+    <p class="datos" data-i18n="hero.datos">Carime Jackson · Publicada en 2017 por Tríada Ediciones · Edición en inglés: 23 de abril de 2027</p>
+    <div class="acciones">
+      <a href="#booktrailer" class="btn btn-primario" data-i18n="hero.trailer">Ver el booktrailer</a>
+      <a href="#sinopsis" class="btn btn-borde" data-i18n="hero.sinopsis">Leer la sinopsis</a>
+    </div>
+  </div>
+</section>
+
+<section id="sinopsis" class="seccion-suave">
+  <div class="wrap sinopsis">
+    <div class="portada"><img src="../assets/almaaz/portada-en-720.webp" srcset="../assets/almaaz/portada-en-360.webp 360w, ../assets/almaaz/portada-en-720.webp 720w" sizes="300px" loading="lazy" width="720" height="1080" alt="Portada de Almaaz: una esfera de cristal con figuras en su interior, sobre un fondo violeta con código binario" data-i18n-attr="alt:hero.portada.alt"></div>
+    <div class="texto">
+    <h2 data-i18n="sinopsis.titulo">Sinopsis</h2>
+      <p data-i18n="sinopsis.p1">Con el grito en la garganta, Maya se encontró de pronto con los ojos bien abiertos y sentada sobre una superficie blanda. Tenía los músculos tensos y la respiración agitada. «Solo fue una pesadilla», intentó calmarse, pero los vívidos recuerdos no le permitieron apaciguar el pulso. Y con razón, si tras levantar la vista y echar una mirada a su alrededor, se halló en un lugar ajeno. Extranjero. Insípido. Estaba en una cárcel sin nombre y sin motivo aparente.</p>
+      <p data-i18n="sinopsis.p2">Atrás quedaría su vida, sus logros y sus sueños de luchar en pos de un mundo sustentable para vivir en paz. Ni su título en Ingeniería Cuántica Molecular ni su capacidad de derivar su entorno en algoritmos sencillos y de bajo esfuerzo le servirán a la hora de buscar un regreso al 2050 que conoce. Más tarde que temprano deberá descubrir que aquello que consideraba obsoleto es, en realidad, la única forma de regresar.</p>
+      <p class="cierre" data-i18n="sinopsis.p3">El mundo que conocía dejará de existir. Ahora dependerá de ella reconstruirlo.</p>
+    </div>
+  </div>
+</section>
+
+<section id="booktrailer" class="trailer" data-theme="void">
+  <div class="wrap">
+    <h2>Booktrailer</h2>
+    <p class="bin" aria-hidden="true">01000001 01001110 01000100 01010010 01001111 01001101 01000101 01000100 01000001</p>
+    <div class="video">
+      <iframe src="https://www.youtube-nocookie.com/embed/-cozF2ZDfhQ" title="Booktrailer de Almaaz" data-i18n-attr="title:trailer.iframe" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
+<section id="autora" class="wrap autora" aria-labelledby="titulo-autora">
+  <div class="autora-foto"><img src="../assets/ilustraciones/chibi-avatar.webp" alt="Autorretrato chibi de Carime dibujado a lápiz" data-i18n-attr="alt:autora.alt" width="1680" height="1880" loading="lazy"></div>
+  <div class="texto">
+    <h2 id="titulo-autora" data-i18n="autora.titulo">Sobre la autora</h2>
+    <p data-i18n="autora.p1">Carime Jackson es escritora chilena y artista multidisciplinaria. Pinta, dibuja, construye cosas y, sobre todo, cuenta historias, casi siempre donde se encuentran la ciencia, los mitos antiguos y una protagonista un poco testaruda.</p>
+    <p data-i18n="autora.p2">Almaaz es su primera novela, publicada en 2017 por Tríada Ediciones.</p>
+    <p><a href="../#sobre-mi" data-i18n="autora.link">Conoce también su trabajo como ilustradora</a></p>
+  </div>
+</section>
+
+<section id="resenas" class="resenas-sec" data-theme="void">
+  <div class="wrap">
+    <h2 data-i18n="resenas.titulo">Lo que dicen las reseñas</h2>
+    <div class="resenas">
+      <figure class="resena">
+        <blockquote lang="es" data-i18n="resena1.cita">Uno de los libros más diferentes que he leído en éste último tiempo.</blockquote>
+        <p class="nota-trad" data-i18n="nota.trad" hidden></p>
+        <figcaption><strong>Valentina, Coffeemilk</strong><a href="https://coffeemilkandcomics.blogspot.com/2017/09/resena-almaaz-del-pasado-al-legado.html" target="_blank" rel="noopener" data-i18n="leer">Leer la reseña →</a></figcaption>
+      </figure>
+      <figure class="resena">
+        <blockquote lang="es" data-i18n="resena2.cita">El Chile del 2050 […] es asombroso. No porque sea fantasioso, sino porque es creíble.</blockquote>
+        <p class="nota-trad" data-i18n="nota.trad" hidden></p>
+        <figcaption><strong>Clio, Galadnor</strong><a href="https://www.galadnor.cl/review-de-libro-almaaz-del-pasado-al-legado/" target="_blank" rel="noopener" data-i18n="leer">Leer la reseña →</a></figcaption>
+      </figure>
+      <figure class="resena">
+        <blockquote lang="es" data-i18n="resena3.cita">De verdad que Carime tiene una mente asombrosa e imaginativa.</blockquote>
+        <p class="nota-trad" data-i18n="nota.trad" hidden></p>
+        <figcaption><strong>Cami L. González, Goodreads</strong><a href="https://www.goodreads.com/book/show/34605145/reviews" target="_blank" rel="noopener" data-i18n="leer.goodreads">Leer en Goodreads →</a></figcaption>
+      </figure>
+      <figure class="resena">
+        <blockquote lang="es" data-i18n="resena4.cita">Me gusta cómo se parece al Ensayo sobre la Ceguera.</blockquote>
+        <p class="nota-trad" data-i18n="nota.trad" hidden></p>
+        <figcaption><strong>Nahibya, Goodreads</strong><a href="https://www.goodreads.com/book/show/34605145/reviews" target="_blank" rel="noopener" data-i18n="leer.goodreads">Leer en Goodreads →</a></figcaption>
+      </figure>
+      <figure class="resena">
+        <blockquote lang="es" data-i18n="resena5.cita">Almaaz es un libro que está bien logrado y que sin duda vale la pena leer.</blockquote>
+        <p class="nota-trad" data-i18n="nota.trad" hidden></p>
+        <figcaption><strong>Katosbook’s, Goodreads</strong><a href="https://www.goodreads.com/book/show/34605145/reviews" target="_blank" rel="noopener" data-i18n="leer.goodreads">Leer en Goodreads →</a></figcaption>
+      </figure>
+      <figure class="resena">
+        <blockquote lang="es" data-i18n="resena6.cita">Cada capítulo es un ¡sigue leyendo!</blockquote>
+        <p class="nota-trad" data-i18n="nota.trad" hidden></p>
+        <figcaption><strong>Fran Javiera, Goodreads</strong><a href="https://www.goodreads.com/book/show/34605145/reviews" target="_blank" rel="noopener" data-i18n="leer.goodreads">Leer en Goodreads →</a></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="entrevistas" class="wrap grafeno" aria-labelledby="titulo-entrevistas">
+  <h2 id="titulo-entrevistas" data-i18n="entrevistas.titulo">Entrevistas</h2>
+  <ul class="entrevistas">
+    <li class="entrevista">
+      <div>
+        <p class="medio caps" data-i18n="ent1.medio">Radio UdeC · Libros al Aire</p>
+        <p class="titulo-ent" data-i18n="ent1.titulo">Conversación con Carime Jackson</p>
+      </div>
+      <a class="btn btn-borde" href="https://www.librosalaire.cl/2022/02/10/t2017e09-carime-jackson/" target="_blank" rel="noopener" data-i18n="escuchar">Escuchar</a>
+    </li>
+    <li class="entrevista">
+      <div>
+        <p class="medio caps" data-i18n="ent2.medio">Radio Zona X · Música &amp; Más, con Yamila Huerta</p>
+        <p class="titulo-ent" data-i18n="ent2.titulo">Capítulo 9: Carime Jackson (2019)</p>
+      </div>
+      <a class="btn btn-borde" href="https://www.youtube.com/watch?v=sHAuPQ5RutU" target="_blank" rel="noopener" data-i18n="ver">Ver</a>
+    </li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-in">
+    <div class="footer-col">
+      <a href="../"><img class="footer-logo" src="../assets/logos/logo-secundario-blanco.svg" alt="Carime Jackson" width="149" height="72" loading="lazy"></a>
+      <span class="caps" style="font-size:12px;" data-i18n="footer.lugar">Ilustración y escritura · Concepción, Chile</span>
+    </div>
+    <div class="footer-col">
+      <span class="titulo caps" data-i18n="footer.sigueme">Sígueme en:</span>
+      <a class="red caps" href="https://instagram.com/carimejackson" target="_blank" rel="noopener">@carimejackson</a>
+      <a class="red caps" href="https://instagram.com/carimejackson_art" target="_blank" rel="noopener">@carimejackson_art</a>
+      <a class="red caps" href="https://www.goodreads.com/book/show/34605145" target="_blank" rel="noopener">Goodreads</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// El español vive en el HTML (data-i18n / data-i18n-attr); aquí solo va el inglés.
+// Usa la misma clave que el home ("cj-idioma"), así el idioma elegido se mantiene entre páginas.
+const I18N = {
+  en: {
+    "meta.title": "Almaaz: From History to Legacy — Carime Jackson",
+    "meta.desc": "Almaaz, a science fiction novel with mystery and romance by Carime Jackson: synopsis, book trailer, reviews and interviews.",
+    "logo.alt": "Carime Jackson, go to home page",
+    "nav.aria": "Page sections",
+    "nav.sinopsis": "Synopsis",
+    "nav.autora": "The author",
+    "nav.resenas": "Reviews",
+    "nav.entrevistas": "Interviews",
+    "nav.inicio": "Home",
+    "idioma.aria": "Language",
+    "hero.portada.alt": "Cover of Almaaz: a crystal sphere with figures inside, on a violet background with binary code",
+    "hero.kicker": "Novel · Science fiction with mystery and romance",
+    "hero.subtitulo": "From History to Legacy",
+    "hero.gancho": "The world she knew will cease to exist. <span class=\"acento\">It's up to her to rebuild it.</span>",
+    "hero.datos": "Carime Jackson · First published in Spanish in 2017 by Tríada Ediciones · English edition: April 23, 2027",
+    "hero.trailer": "Watch the book trailer",
+    "hero.sinopsis": "Read the synopsis",
+    "sinopsis.titulo": "Synopsis",
+    "sinopsis.p1": "A scream caught in her throat, Maya suddenly found herself wide-eyed, sitting on something soft. Her muscles were tense, her breathing ragged. It was just a nightmare, she tried to calm herself, but the vivid memories wouldn't let her pulse settle. And with good reason: when she looked up and glanced around, she found herself somewhere alien. Foreign. Sterile. She was in a prison with no name and no apparent purpose.",
+    "sinopsis.p2": "Behind her lay her life, her achievements and her dreams of fighting for a sustainable world where people could live in peace. Neither her degree in Quantum Molecular Engineering nor her knack for breaking her surroundings down into simple, low-effort algorithms will be enough to get her back to the 2050 she knows. Sooner or later, she will have to discover that what she once considered obsolete is, in fact, the only way back.",
+    "sinopsis.p3": "The world she knew will cease to exist. It's up to her to rebuild it.",
+    "trailer.iframe": "Almaaz book trailer",
+    "autora.alt": "Pencil chibi self-portrait of Carime",
+    "autora.titulo": "About the author",
+    "autora.p1": "Carime Jackson is a Chilean writer and multidisciplinary artist. She paints, draws, builds things and, above all, tells stories, usually where science, ancient myths and a slightly stubborn heroine meet.",
+    "autora.p2": "Almaaz is her first novel, published in Spanish in 2017 by Tríada Ediciones.",
+    "autora.link": "See her work as an illustrator too",
+    "resenas.titulo": "What reviewers say",
+    "resena1.cita": "One of the most different books I've read lately.",
+    "resena2.cita": "The Chile of 2050 […] is amazing. Not because it's fanciful, but because it's believable.",
+    "resena3.cita": "Carime truly has an amazing, imaginative mind.",
+    "resena4.cita": "I like how it resembles Blindness.",
+    "resena5.cita": "Almaaz is a well-crafted book that is definitely worth reading.",
+    "resena6.cita": "Every chapter is a “keep reading!”",
+    "nota.trad": "Translated from the Spanish review",
+    "leer": "Read the review (in Spanish) →",
+    "leer.goodreads": "Read it on Goodreads (in Spanish) →",
+    "entrevistas.titulo": "Interviews",
+    "ent1.medio": "Radio UdeC · Libros al Aire (in Spanish)",
+    "ent1.titulo": "A conversation with Carime Jackson",
+    "escuchar": "Listen",
+    "ent2.medio": "Radio Zona X · Música &amp; Más, with Yamila Huerta (in Spanish)",
+    "ent2.titulo": "Episode 9: Carime Jackson (2019)",
+    "ver": "Watch",
+    "footer.lugar": "Illustration and writing · Concepción, Chile",
+    "footer.sigueme": "Follow me on:"
+  }
+};
+
+const IDIOMA_KEY = "cj-idioma";
+const IDIOMAS = ["es", "en"];
+let idioma = "es";
+{
+  let guardado = null;
+  try { guardado = localStorage.getItem(IDIOMA_KEY); } catch(e) {}
+  const candidatos = [new URLSearchParams(location.search).get("lang"), guardado, ...(navigator.languages || [navigator.language])];
+  idioma = candidatos.map(l => String(l || "").slice(0, 2).toLowerCase()).find(l => IDIOMAS.includes(l)) || "es";
+}
+
+const originales = new Map();
+document.querySelectorAll('[data-i18n]').forEach(el => originales.set(el, el.innerHTML));
+document.querySelectorAll('[data-i18n-attr]').forEach(el => {
+  const [attr] = el.dataset.i18nAttr.split(":");
+  originales.set(el, el.getAttribute(attr));
+});
+
+function aplicarIdioma(){
+  document.documentElement.lang = idioma;
+  const dic = I18N[idioma] || {};
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    el.innerHTML = idioma === "es" ? originales.get(el) : (dic[el.dataset.i18n] ?? originales.get(el));
+  });
+  document.querySelectorAll('[data-i18n-attr]').forEach(el => {
+    const [attr, clave] = el.dataset.i18nAttr.split(":");
+    el.setAttribute(attr, idioma === "es" ? originales.get(el) : (dic[clave] ?? originales.get(el)));
+  });
+  // Las citas traducidas llevan su nota y dejan de marcarse como español
+  document.querySelectorAll('.resena blockquote').forEach(b => b.lang = idioma);
+  document.querySelectorAll('.nota-trad').forEach(n => n.hidden = idioma === "es");
+  document.getElementById("idioma-codigo").textContent = idioma.toUpperCase();
+  document.getElementById("idioma").value = idioma;
+}
+
+document.getElementById("idioma").addEventListener("change", e => {
+  idioma = e.target.value;
+  try { localStorage.setItem(IDIOMA_KEY, idioma); } catch(err) {}
+  aplicarIdioma();
+});
+aplicarIdioma();
+</script>
+</body>
+</html>
