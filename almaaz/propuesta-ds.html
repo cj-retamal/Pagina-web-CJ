@@ -112,8 +112,9 @@
   .entrevista p{margin:0;}
   .entrevista .medio{color:var(--legacy);}
   .entrevista .titulo-ent{font-size:19px;line-height:26px;font-weight:600;color:var(--ink);margin-top:4px;}
-  .grafeno{position:relative;}
-  .grafeno::after{content:"";position:absolute;right:-60px;top:40px;width:320px;height:233px;background:url(../assets/almaaz/ds-graphene.png) no-repeat;opacity:.07;pointer-events:none;}
+  .grafeno{position:relative;isolation:isolate;}
+  .grafeno::before{content:"";position:absolute;inset:0;z-index:-1;background:url(../assets/almaaz/ds-graphene.png) 0 0/240px auto repeat;opacity:.07;pointer-events:none;}
+  .entrevista{background:rgba(243,239,248,.92);}
 
   /* Footer (Void) */
   footer{background:var(--onyx);color:#f3eff8;}
@@ -130,7 +131,7 @@
     .wrap{padding:var(--space-12) var(--space-4);}
     .marca img{height:40px;}
     .hero{background-image:url(../assets/almaaz/ds-horizon-960.webp);background-size:auto 300px;} .hero .orb{margin:0 0 -24px;}
-    .grafeno::after{display:none;}
+    .grafeno::before{background-size:180px auto;}
   }
 </style>
 </head>
@@ -200,13 +201,15 @@
   </div>
 </section>
 
-<section id="autora" class="wrap autora" aria-labelledby="titulo-autora">
+<section id="autora" class="grafeno" aria-labelledby="titulo-autora">
+  <div class="wrap autora">
   <div class="autora-foto"><img src="../assets/ilustraciones/chibi-avatar.webp" alt="Autorretrato chibi de Carime dibujado a lápiz" data-i18n-attr="alt:autora.alt" width="1680" height="1880" loading="lazy"></div>
   <div class="texto">
     <h2 id="titulo-autora" data-i18n="autora.titulo">Sobre la autora</h2>
     <p data-i18n="autora.p1">Carime Jackson es escritora chilena y artista multidisciplinaria. Pinta, dibuja, construye cosas y, sobre todo, cuenta historias, casi siempre donde se encuentran la ciencia, los mitos antiguos y una protagonista un poco testaruda.</p>
     <p data-i18n="autora.p2">Almaaz es su primera novela, publicada en 2017 por Tríada Ediciones.</p>
     <p><a href="../#sobre-mi" data-i18n="autora.link">Conoce también su trabajo como ilustradora</a></p>
+  </div>
   </div>
 </section>
 
@@ -248,7 +251,8 @@
   </div>
 </section>
 
-<section id="entrevistas" class="wrap grafeno" aria-labelledby="titulo-entrevistas">
+<section id="entrevistas" class="grafeno" aria-labelledby="titulo-entrevistas">
+  <div class="wrap">
   <h2 id="titulo-entrevistas" data-i18n="entrevistas.titulo">Entrevistas</h2>
   <ul class="entrevistas">
     <li class="entrevista">
@@ -266,6 +270,7 @@
       <a class="btn btn-borde" href="https://www.youtube.com/watch?v=sHAuPQ5RutU" target="_blank" rel="noopener" data-i18n="ver">Ver</a>
     </li>
   </ul>
+  </div>
 </section>
 
 </main>
